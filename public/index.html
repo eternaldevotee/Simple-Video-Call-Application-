@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Video Call App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎥 Simple Video Call</h1>
+        </header>
+
+        <!-- Room Setup -->
+        <div id="room-setup" class="section">
+            <div class="card">
+                <h2>Join or Create a Room</h2>
+                <div class="input-group">
+                    <input type="text" id="room-id" placeholder="Enter Room ID (or leave empty to create new)">
+                    <input type="text" id="user-name" placeholder="Your Name" required>
+                </div>
+                <button id="join-btn" class="btn btn-primary">Join Room</button>
+                <button id="create-btn" class="btn btn-secondary">Create New Room</button>
+            </div>
+        </div>
+
+        <!-- Video Call Interface -->
+        <div id="video-call" class="section hidden">
+            <div class="room-info">
+                <h3>Room: <span id="current-room"></span></h3>
+                <p>Share this Room ID with others to join: <strong id="room-id-display"></strong></p>
+                <button id="copy-room-id" class="btn btn-small">Copy Room ID</button>
+                <button id="leave-room" class="btn btn-danger btn-small">Leave Room</button>
+            </div>
+
+            <div class="videos-container">
+                <div class="video-wrapper">
+                    <video id="local-video" autoplay muted></video>
+                    <div class="video-label">You</div>
+                </div>
+                <div id="remote-videos"></div>
+            </div>
+
+            <div class="controls">
+                <button id="toggle-video" class="btn control-btn">📹</button>
+                <button id="toggle-audio" class="btn control-btn">🎤</button>
+                <button id="share-screen" class="btn control-btn">🖥️</button>
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status" class="status"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
